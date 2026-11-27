@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f9f8">
+  <title>Guest preferences | Imara</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">i</span> imara<span>.</span></a>
+    <div class="role-switch" role="tablist" aria-label="Choose a view">
+      <button class="role-tab active" id="guest-tab" role="tab" aria-selected="true" aria-controls="guest-view">For the guest</button>
+      <button class="role-tab" id="company-tab" role="tab" aria-selected="false" aria-controls="company-view">For the tour company</button>
+    </div>
+  </header>
+
+  <main>
+   <div id="guest-view" role="tabpanel" aria-labelledby="guest-tab">
+    <section class="intro">
+      <p class="eyebrow">A MORE PERSONAL STAY</p>
+      <h1>Feel at home,<br><em>wherever you go.</em></h1>
+      <p class="intro-copy">Tell your host what makes a stay feel right for you. These details help us make your time away more comfortable.</p>
+    </section>
+
+    <form class="form-card" id="guest-form">
+      <div class="form-heading"><div><span class="step">01</span><h2>Your stay</h2></div><span class="required-note">* REQUIRED</span></div>
+      <div class="fields two-columns">
+        <label class="field"><span>Your name <b>*</b></span><input id="guest-name" type="text" placeholder="Full name" autocomplete="name" required></label>
+        <label class="field"><span>Home language <b>*</b></span><select id="language" required><option value="" disabled selected>Select language</option><option>English</option><option>French</option><option>German</option><option>Spanish</option><option>Swahili</option><option>Other</option></select></label>
+        <label class="field"><span>Check-in <b>*</b></span><input type="date" id="check-in" required></label>
+        <label class="field"><span>Check-out <b>*</b></span><input type="date" id="check-out" required></label>
+      </div>
+
+      <div class="form-heading section-heading"><div><span class="step">02</span><h2>Your preferences</h2></div><span class="optional-note">OPTIONAL</span></div>
+      <div class="fields two-columns">
+        <label class="field"><span>Dietary preference</span><select id="diet"><option value="">No preference</option><option>Vegetarian</option><option>Vegan</option><option>Gluten-free</option><option>Pescatarian</option><option>Other</option></select></label>
+        <label class="field"><span>Walking pace</span><select id="pace"><option>Easygoing</option><option>Steady</option><option>Energetic</option></select></label>
+      </div>
+
+      <div class="form-heading section-heading"><div><span class="step">03</span><h2>Special occasion</h2></div><span class="optional-note">OPTIONAL</span></div>
+      <p class="section-copy">Celebrating something during your stay? Let us know and we’ll help make it special.</p>
+      <div class="fields two-columns">
+        <label class="field"><span>Occasion</span><select id="occasion-type"><option value="">No occasion</option><option>Birthday</option><option>Anniversary</option><option>Honeymoon</option><option>Engagement</option><option>Other special moment</option></select></label>
+        <label class="field"><span>Celebration date</span><input type="date" id="occasion-date"><small class="hint" id="date-feedback"></small></label>
+      </div>
+      <label class="field note-field"><span>Note for your host <small>OPTIONAL</small></span><textarea id="guest-note" rows="3" placeholder="Anything that would make your stay extra special?"></textarea></label>
+
+      <div class="notice"><span class="notice-icon">✳</span><p>If your special date falls during your stay, we’ll remind your host 48 hours ahead. On the day, you’ll receive a greeting in <b id="language-preview">your home language</b>.</p></div>
+      <div class="form-actions"><span class="privacy">Your details are only shared with your host.</span><button class="save-button" type="submit">Save preferences <span>→</span></button></div>
+    </form>
+    <section class="language-card" id="local-language">
+      <div class="language-heading"><div><span class="eyebrow">A FEW WORDS GO A LONG WAY</span><h2>Learn a little local language</h2><p>Pick your destination to see useful greetings. Tap the speaker to hear them aloud.</p></div><span class="language-mark">Aa</span></div>
+      <label class="field destination-field"><span>Where are you travelling?</span><select id="destination-country"><option value="kenya">Kenya · Swahili</option><option value="tanzania">Tanzania · Swahili</option><option value="france">France · French</option><option value="spain">Spain · Spanish</option><option value="germany">Germany · German</option><option value="italy">Italy · Italian</option></select></label>
+      <div class="phrase-list" id="phrase-list" aria-live="polite"></div>
+      <div class="translator">
+        <div class="translator-heading"><div><span class="step">↔</span><h3>Quick translator</h3></div><span class="optional-note">COMMON TRAVEL PHRASES</span></div>
+        <p>Translate a short phrase between English and the local language.</p>
+        <div class="translator-controls"><select id="translation-direction" aria-label="Translation direction"><option value="to-local">English to local</option><option value="to-english">Local to English</option></select><input id="translation-input" type="text" placeholder="e.g. Thank you"><button id="translate-button" type="button">Translate</button></div>
+        <div class="translation-result" id="translation-result" aria-live="polite"><span>Translation will appear here.</span></div>
+        <small class="translator-hint">Try: Hello, Good morning, Please, Thank you, Where is the bathroom?, How much does this cost?, or I need help.</small>
+      </div>
+      <p class="speech-note" id="speech-note">Audio uses your browser’s available speech voice.</p>
+    </section>
+    <section class="conversation-card">
+      <div class="conversation-heading"><div><span class="eyebrow">A DIRECT LINE TO YOUR HOST</span><h2>Questions or special requests?</h2></div><span class="online-dot">Here to help</span></div>
+      <p class="section-copy">Send a message to the tour company managing your stay. They’ll see your preferences and reply here.</p>
+      <div class="message-list" id="guest-messages"><p class="empty-message">No messages yet. Your conversation will appear here.</p></div>
+      <form class="message-compose" id="guest-message-form"><label class="sr-only" for="guest-message">Your message</label><input id="guest-message" placeholder="Write a message…" required><button type="submit">Send <span>→</span></button></form>
+    </section>
+   </div>
+
+   <div id="company-view" role="tabpanel" aria-labelledby="company-tab" hidden>
+    <section class="intro company-intro"><p class="eyebrow">TOUR COMPANY WORKSPACE</p><h1>Know your guests.<br><em>Make every detail count.</em></h1><p class="intro-copy">Guest preferences, celebration reminders, and messages in one simple place.</p></section>
+    <section class="operator-summary"><div><span class="summary-label">UPCOMING GUEST</span><h2 id="operator-name">Guest details will appear here</h2><p id="operator-stay">Waiting for the guest to save their booking details.</p></div><span class="status-pill" id="operator-status">NEW BOOKING</span></section>
+    <div class="operator-grid">
+      <section class="operator-card"><div class="operator-card-title"><span class="step">01</span><h2>Guest preferences</h2></div><dl class="detail-list"><div><dt>Language</dt><dd id="operator-language">—</dd></div><div><dt>Dietary needs</dt><dd id="operator-diet">—</dd></div><div><dt>Walking pace</dt><dd id="operator-pace">—</dd></div><div><dt>Note for host</dt><dd id="operator-note">—</dd></div></dl></section>
+      <section class="operator-card celebration-card"><div class="operator-card-title"><span class="step">02</span><h2>Celebration reminder</h2></div><div id="operator-occasion" class="occasion-summary"><span class="occasion-symbol">✳</span><div><b>No occasion shared yet</b><p>When a guest shares a special date, it will appear here.</p></div></div><p class="reminder-caption">Plan a thoughtful surprise and be ready to greet the guest in their home language.</p></section>
+    </div>
+    <section class="conversation-card operator-conversation"><div class="conversation-heading"><div><span class="eyebrow">GUEST COMMUNICATION</span><h2>Conversation with <span id="operator-chat-name">your guest</span></h2></div><span class="online-dot">Shared inbox</span></div><div class="message-list" id="operator-messages"><p class="empty-message">Messages from your guest will appear here.</p></div><form class="message-compose" id="operator-message-form"><label class="sr-only" for="operator-message">Reply to guest</label><input id="operator-message" placeholder="Write a reply…" required><button type="submit">Reply <span>→</span></button></form></section>
+    <p class="demo-note">This demo keeps guest details and messages in this browser.</p>
+   </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">✓ &nbsp; Preferences saved. Your host will take it from here.</div>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
